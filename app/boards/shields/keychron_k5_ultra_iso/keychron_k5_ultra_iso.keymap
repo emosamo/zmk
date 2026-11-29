@@ -320,3 +320,4 @@
         layer_three {
         bindings = < 
         &kp ESC     &kp F1                 &kp F2                   &kp F3                              &kp F4                  &kp F5              &kp F6          &kp F7          &kp F8              &kp F9       &kp F10    &kp F11              &kp F12             &kp C_MUTE      &kp LG(LS(P)) &kp LG(P)  &kp LA(LS(F))           &vsc_off         &kp LG(B)        &trans              &trans
+
