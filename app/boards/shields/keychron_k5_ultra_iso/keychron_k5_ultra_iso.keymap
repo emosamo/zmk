@@ -240,7 +240,7 @@
         bindings
             = <&tog 2>
             , <&rgb_ug RGB_ON>
-            , <&rgb_ug RGB_COLOR_HSB(25,100,100)>
+            , <&rgb_ug RGB_COLOR_HSB 25 100 100>
             ;
     };
 
@@ -259,7 +259,7 @@
         bindings
             = <&tog 3>
             , <&rgb_ug RGB_ON>
-            , <&rgb_ug RGB_COLOR_HSB(220,100,100)>
+            , <&rgb_ug RGB_COLOR_HSB 220 100 100>
             ;
     };
 
