@@ -234,52 +234,10 @@
     };
 
     // --- MACRO AUTOMATICHE COLORE + LAYER ---
-    blender_on: blender_on {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        bindings
-            = <&tog 2>
-            , <&rgb_ug RGB_ON>
-            ;
-    };
-
-    blender_off: blender_off {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        bindings
-            = <&rgb_ug RGB_OFF>
-            , <&to 0>
-            ;
-    };
-
-    vsc_on: vsc_on {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        bindings
-            = <&tog 3>
-            , <&rgb_ug RGB_ON>
-            , <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>
-            , <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>
-            , <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>
-            , <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>
-            , <&rgb_ug RGB_HUI>
-            ;
-    };
-
-    vsc_off: vsc_off {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        bindings
-            = <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>
-            , <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>
-            , <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>
-            , <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>
-            , <&rgb_ug RGB_HUD>
-            , <&rgb_ug RGB_OFF>
-            , <&to 0>
-            ;
-    };
-
+      ZMK_MACRO(blender_on, bindings = <&tog 2>, <&rgb_ug RGB_ON>;)
+    ZMK_MACRO(blender_off, bindings = <&rgb_ug RGB_OFF>, <&to 0>;)
+    ZMK_MACRO(vsc_on, bindings = <&tog 3>, <&rgb_ug RGB_ON>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUI>;)
+    ZMK_MACRO(vsc_off, bindings = <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUD>, <&rgb_ug RGB_OFF>, <&to 0>;)
 
     keymap {
         compatible = "zmk,keymap";
@@ -297,7 +255,7 @@
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
 
-        // Layer 1: Fn Layer (F1-F12 + Attivazione Blender/VSC)
+        // Layer 1: Fn Layer
         layer_one {
         bindings = < 
         &trans              &kp F1                  &kp F2                  &kp F3                              &kp F4                  &kp F5              &kp F6          &kp F7          &kp F8              &kp F9      &kp F10     &kp F11             &kp F12             &rgb_ug RGB_TOG             &trans          &trans       &rgb_ug RGB_TOG            &blender_on &vsc_on       &trans       &trans
@@ -314,7 +272,7 @@
         // Layer 2: Blender (Arancione Automatico)
         layer_two {
         bindings = <
-        &kp ESC     &kp F1                 &kp F2                   &kp F3                              &kp F4                  &kp F5              &kp F6          &kp F7          &kp F8              &kp F9       &kp F10    &kp F11              &kp F12             &kp C_MUTE      &kp LC(LA(Q)) &kp LS(A)  &kp TAB                 &blender_off     &kp KP_N0        &kp KP_DOT          &kp F16
+        &kp ESC     &kp F1                 &kp F2                   &kp F3                              &kp F4                  &kp F5              &kp F6          &kp F7          &kp F8              &kp F9       &kp F10    &kp F11              &kp F12             &kp C_MUTE      &uc LC(LA(Q)) &uc LS(A)  &kp TAB                 &blender_off     &kp KP_N0        &kp KP_DOT          &kp F16
         &trans      &trans                 &trans                   &trans                              &trans                  &trans              &trans          &trans          &trans              &trans       &trans     &trans               &trans              &trans          &trans        &trans     &trans                  &trans           &trans           &trans              &trans
         &trans      &trans                 &trans                   &trans                              &trans                  &trans              &trans          &trans          &trans              &trans       &trans     &trans               &trans              &trans          &trans        &trans     &trans                  &trans           &trans           &trans              &trans
         &trans      &trans                 &trans                   &trans                              &trans                  &trans              &trans          &trans          &trans              &trans       &trans     &trans               &trans                                                                                   &trans           &trans           &trans           
@@ -328,5 +286,5 @@
         // Layer 3: Visual Studio Code (Blu Automatico)
         layer_three {
         bindings = < 
-        &kp ESC     &kp F1                 &kp F2                   &kp F3                              &kp F4                  &kp F5              &kp F6          &kp F7          &kp F8              &kp F9       &kp F10    &kp F11              &kp F12             &kp C_MUTE      &kp LG(LS(P)) &kp LG(P)  &kp LA(LS(F))           &vsc_off         &kp LG(B)        &trans              &trans
-
+        &kp ESC     &kp F1                 &kp F2                   &kp F3                              &kp F4                  &kp F5              &kp F6          &kp F7          &kp F8              &kp F9       &kp F10    &kp F11              &kp F12             &kp C_MUTE      &uc LG(LS(P)) &uc LG(P)  &uc LA(LS(F))           &vsc_off         &uc LG(B)        &trans              &trans
+        &trans      &trans                 &trans                   &trans                              &trans                  &trans              &trans          &trans          &trans              &trans       &trans     &trans               &trans              &trans          &trans        &trans     &trans                  &trans           &trans           &trans              &trans
