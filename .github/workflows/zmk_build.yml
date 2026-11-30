@@ -39,8 +39,9 @@ jobs:
         run: |
           cd zmk/app
           sed -i 's|#include "tdfu_prv.h"|// #include "tdfu_prv.h"|g' ../zephyr/soc/arm/realtek_bee/rtl87x2g/image_header.c
+          sed -i 's|MY_FWU_STRING_NAME|"KCZKK58I"|g' ../zephyr/soc/arm/realtek_bee/rtl87x2g/image_header.c
           west build -p -b rtl8762gtu_kb -- -DSHIELD=keychron_k5_ultra_iso
-
+          
       - name: upload firmware
         uses: actions/upload-artifact@v4
         with:
